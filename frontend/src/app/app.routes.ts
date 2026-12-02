@@ -99,6 +99,12 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    // The product was renamed from Trove to Quader; keep old links and search results working
+    path: 'products/trove',
+    redirectTo: '/products/quader',
+    pathMatch: 'full',
+  },
+  {
     path: 'products/cogpit',
     loadComponent: () => import('./pages/products/cogpit/cogpit.component').then(m => m.CogpitComponent),
     title: 'Cogpit: Kubernetes-IDE für den Desktop | Guided Traffic',
@@ -108,9 +114,9 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'products/trove',
-    loadComponent: () => import('./pages/products/trove/trove.component').then(m => m.TroveComponent),
-    title: 'Trove: selbst gehosteter Paket-Server | Guided Traffic',
+    path: 'products/quader',
+    loadComponent: () => import('./pages/products/quader/quader.component').then(m => m.QuaderComponent),
+    title: 'Quader: selbst gehosteter Paket-Server | Guided Traffic',
     data: {
       description:
         'Hochverfügbarer Paket-Server für eigene Pakete und öffentliche Registries. Login über OIDC, Zugriff standardmäßig verweigert, Audit-Log. In Entwicklung.',

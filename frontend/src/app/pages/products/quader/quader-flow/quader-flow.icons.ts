@@ -1,6 +1,6 @@
 // Client marks in a 24 × 24 box, drawn in ink like the rest of the hero. npm, pnpm, Yarn, .NET,
 // NuGet and curl are the paths of Simple Icons 16.36.0 (CC0-1.0, simpleicons.org); the marks
-// belong to their owners and stand for the clients trove serves. The browser is our own: a
+// belong to their owners and stand for the clients quader serves. The browser is our own: a
 // window whose content area and title-bar dots are cut out (counter-wound subpaths).
 export const ICONS = {
   npm:

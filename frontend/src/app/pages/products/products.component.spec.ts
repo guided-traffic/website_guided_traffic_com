@@ -61,7 +61,7 @@ describe('ProductsComponent', () => {
       .filter(card => card.querySelector('.product-card__badge--status'))
       .map(card => card.id);
     expect(marked).toEqual(products.filter(p => p.status === 'in-development').map(p => p.slug));
-    expect(marked).toContain('trove');
+    expect(marked).toContain('quader');
   });
 
   it('should render product names and link internal CTAs to the detail pages', () => {

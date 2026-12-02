@@ -130,13 +130,13 @@ only what the site uses, as path data, with the license notices of both sets.
 |---|---|
 | Every button that links to a GitHub repository | `github` |
 | Buttons to a GitHub release (Cogpit "Herunterladen") | `download` |
-| Other buttons, where an icon names the action (Trove: "Stand der Entwicklung", "Gespräch vereinbaren") | `arrow-down`, `message-square` |
+| Other buttons, where an icon names the action (Quader: "Stand der Entwicklung", "Gespräch vereinbaren") | `arrow-down`, `message-square` |
 | Feature cards: topic above the title, ink, 1.75rem | per card |
 | Feature cards: state in the number row, 1.125rem | `circle-check` in success (built), `clock` muted (planned) |
 | Problem points, 1.25rem | `circle-x` in danger |
 | License and status labels, 0.875rem | per label |
 
-Feature-card icons, card states, problem lists and label icons are in use on the Trove page; the
+Feature-card icons, card states, problem lists and label icons are in use on the Quader page; the
 other product pages carry only the GitHub and download icons on their buttons so far.
 
 ## Page structure
@@ -236,20 +236,20 @@ Shared stylesheets instead of per-page copies:
   chrome. The file lives at `src/assets/products/<slug>.svg` (served under `/assets/`), never in
   `public/products/<slug>/`: a folder there shadows the route `/products/<slug>`, and the static
   server answers it with a 301 to `/products/<slug>/`, which renders an empty page.
-- **Package flow** — the Trove hero is a stage like the home hero:
-  [`TroveFlowComponent`](../frontend/src/app/pages/products/trove/trove-flow/trove-flow.component.ts)
-  draws what Trove does as a flat technical drawing in hairlines on paper: a globe for the public
+- **Package flow** — the Quader hero is a stage like the home hero:
+  [`QuaderFlowComponent`](../frontend/src/app/pages/products/quader/quader-flow/quader-flow.component.ts)
+  draws what Quader does as a flat technical drawing in hairlines on paper: a globe for the public
   registries above (its meridians turn), an S3 cylinder for the own packages below, and between
   them the hub, a circle with a tick scale. Inside it, artifacts from the registries rest on the
   upper shelf (REMOTE), artifacts from S3 on the lower (LOKAL), three dotted slots each; the bus
   between the shelves fans out to the three endpoints `/api/npm/`, `/api/nuget/` and `/files/`
-  (Trove's protocol paths). A scan beam turns over the hub every 5s and each artifact gets its
+  (Quader's protocol paths). A scan beam turns over the hub every 5s and each artifact gets its
   check the moment the beam crosses it; once per loop the beam crosses out a malicious artifact,
-  which sinks out of sight. The seven clients Trove serves today (npm, pnpm, Yarn, dotnet, NuGet,
+  which sinks out of sight. The seven clients Quader serves today (npm, pnpm, Yarn, dotnet, NuGet,
   curl, a browser) come in over the frame's right edge one at a time, dock at their endpoint,
   take an artifact from either shelf (the check moves from the artifact to the client's tile),
   hop once and fly off over the edge. Client marks are the monochrome Simple Icons paths (CC0) in
-  [`trove-flow.icons.ts`](../frontend/src/app/pages/products/trove/trove-flow/trove-flow.icons.ts),
+  [`quader-flow.icons.ts`](../frontend/src/app/pages/products/quader/quader-flow/quader-flow.icons.ts),
   drawn in ink like everything else; the browser is our own glyph. The moving parts are drawn in
   full ink, the structure in the lighter mark and line tokens — no signal color. Only the scan's
   verdict is colored: checks in success, the blocked artifact's cross and outline in danger (the
@@ -257,7 +257,7 @@ Shared stylesheets instead of per-page copies:
   client swoops up, the middle one keeps its lane, the bottom one sinks away — so no client crosses
   the dock where the next one arrives; a test keeps any two clients in view apart. The geometry is a
   pure function
-  ([`trove-flow.geometry.ts`](../frontend/src/app/pages/products/trove/trove-flow/trove-flow.geometry.ts))
+  ([`quader-flow.geometry.ts`](../frontend/src/app/pages/products/quader/quader-flow/quader-flow.geometry.ts))
   that computes every outline and every keyframe once: a 20s loop of eight events 2.5s apart, the
   beam turning four times per loop so its marks fall on the same pass in every loop. The motion
   runs as SMIL, and no animation carries a `begin` offset: Chrome starts an animation at 0s when it
@@ -278,7 +278,7 @@ Shared stylesheets instead of per-page copies:
 - Colored topic icons: icons are ink; only a state (success, danger) takes a color
 - More than one accent word per heading; italic or a second typeface for accents
 - Signal color in a hero animation unless it was explicitly asked for — the drawings stay ink on
-  paper; status colors mark an outcome in them (the Trove scan)
+  paper; status colors mark an outcome in them (the Quader scan)
 - Hard-coded colors in component styles — use the tokens (they are what makes dark mode work)
 
 ## Pre-delivery checklist
@@ -287,7 +287,7 @@ Shared stylesheets instead of per-page copies:
 - [ ] Text contrast ≥ 4.5:1 on paper (secondary and muted tokens already comply)
 - [ ] Headings checked at 390px for overflow (`scrollWidth > clientWidth`)
 - [ ] Hover and visible focus states (`:focus-visible` = 2px ink outline)
-- [ ] `prefers-reduced-motion` respected (ticker and helm wheel stop, the Trove package flow shows its still pose)
+- [ ] `prefers-reduced-motion` respected (ticker and helm wheel stop, the Quader package flow shows its still pose)
 - [ ] Responsive at 390px, 768px, 1024px, 1440px and a wide viewport (≥ 2560px), no horizontal page scroll
 - [ ] Animations checked over their full cycle, not only at t=0
 - [ ] Component styles under the 10kB error budget in `angular.json`

@@ -109,15 +109,15 @@ export class ProductsService {
       ctaLink: '/products/dex-operator',
     },
     {
-      slug: 'trove',
-      name: 'Trove',
+      slug: 'quader',
+      name: 'Quader',
       description:
         'Selbst gehosteter, hochverfügbarer Paket-Server für eigene Pakete und öffentliche Registries. Anmeldung über OIDC, Zugriff standardmäßig verweigert, jede Aktion im Audit-Log.',
       category: 'platform',
       license: 'FREE',
       status: 'in-development',
       ctaLabel: 'Mehr erfahren',
-      ctaLink: '/products/trove',
+      ctaLink: '/products/quader',
     },
     {
       slug: 'container-images',

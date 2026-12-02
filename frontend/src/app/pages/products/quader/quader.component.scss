@@ -4,7 +4,7 @@
 // Like the home page: the hero fills the first screen, the drawing stands behind the content and
 // the frame clips it. Own stacking context: the drawing (z-index -1) paints above the dot grid
 // and below the text.
-.trove-hero__frame {
+.quader-hero__frame {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -13,17 +13,45 @@
   overflow: hidden;
 }
 
-.trove-hero__frame .pd-hero__sub,
-.trove-hero__frame .pd-hero__meta {
+.quader-hero__frame .pd-hero__sub,
+.quader-hero__frame .pd-hero__meta {
   @include paper-halo;
 }
 
-.trove-hero__frame .pd-hero__headline {
+.quader-hero__frame .pd-hero__headline {
   @include paper-halo(6px, 4px);
 }
 
+// ─── Product mark ────────────────────────────────────────────────────────────
+// The brand colors of the quader repository (web/public/brand/quader-mark.svg), switched by the
+// same rule as the site's tokens: the OS setting unless the visitor chose a theme
+:host {
+  --quader-stone: #28272d;
+  --quader-core: #b4690e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host-context(html:not([data-theme='light'])) {
+    --quader-stone: #ececef;
+    --quader-core: #e9a13b;
+  }
+}
+
+:host-context(html[data-theme='dark']) {
+  --quader-stone: #ececef;
+  --quader-core: #e9a13b;
+}
+
+.quader-logo__stone {
+  fill: var(--quader-stone);
+}
+
+.quader-logo__core {
+  fill: var(--quader-core);
+}
+
 // Against the frame's right side, so clients come in over the hero's edge and leave over it
-.trove-hero__flow {
+.quader-hero__flow {
   position: absolute;
   z-index: -1;
   right: 0;
@@ -36,7 +64,7 @@
 // stays right of it (the scale's left edge lies 0.87 of the drawing's width from its right
 // side, the drawing is 0.65 as wide as tall).
 @media (min-width: 1025px) {
-  .trove-hero__flow {
+  .quader-hero__flow {
     height: min(
       calc(100% - var(--space-2xl)),
       820px,
@@ -47,7 +75,7 @@
 
 // One column: the drawing follows the text, its right side still on the frame's edge
 @media (max-width: 1024px) {
-  .trove-hero__flow {
+  .quader-hero__flow {
     position: relative;
     order: 1;
     align-self: flex-end;

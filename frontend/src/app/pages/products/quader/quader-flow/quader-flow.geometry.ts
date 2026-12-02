@@ -1,10 +1,10 @@
-// The trove hero as a technical drawing: the public registries above and the own S3 store below
+// The quader hero as a technical drawing: the public registries above and the own S3 store below
 // feed one hub. Remote artifacts rest on its upper shelf, local ones on its lower; the bus between
 // the shelves is the virtual repository that serves both through every endpoint. A scan beam
 // turns over the hub and marks each artifact the moment it passes it, and once per loop it
 // catches a malicious one. Clients dock at the endpoints, take an artifact and fly off.
 // Everything is computed once, the outlines and the SMIL keyframes of every moving part.
-import { ICONS, IconName } from './trove-flow.icons';
+import { ICONS, IconName } from './quader-flow.icons';
 
 export type Point = [number, number];
 
@@ -477,8 +477,8 @@ function arcs(): Arc[] {
   const arc = (from: number, to: number, sweep: 0 | 1) =>
     `M${pt(polar(ARC_R, from))} A${ARC_R} ${ARC_R} 0 0 ${sweep} ${pt(polar(ARC_R, to))}`;
   return [
-    { id: 'trove-flow-scan', d: arc(188, 262, 1), text: 'SCHWACHSTELLEN-SCAN' },
-    { id: 'trove-flow-name', d: arc(172, 108, 0), text: 'TROVE' },
+    { id: 'quader-flow-scan', d: arc(188, 262, 1), text: 'SCHWACHSTELLEN-SCAN' },
+    { id: 'quader-flow-name', d: arc(172, 108, 0), text: 'QUADER' },
   ];
 }
 
@@ -548,7 +548,7 @@ function seat(shelf: 0 | 1, deadline: number, leave: (pass: number) => number, t
     const stay = { slot, from: pass - SETTLE - 0.2, to: leave(pass) + 0.2 };
     return !taken.some(other => other.slot === slot && overlaps(stay, other));
   });
-  if (!free) throw new Error('trove flow: no free slot');
+  if (!free) throw new Error('quader flow: no free slot');
   return free;
 }
 

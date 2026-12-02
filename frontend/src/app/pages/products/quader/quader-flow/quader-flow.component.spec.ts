@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { TroveFlowComponent } from './trove-flow.component';
+import { QuaderFlowComponent } from './quader-flow.component';
 import {
   Actor,
   BEAM_START,
@@ -15,7 +15,7 @@ import {
   VIEW,
   dock,
   drawFlow,
-} from './trove-flow.geometry';
+} from './quader-flow.geometry';
 
 interface Key {
   t: number;
@@ -85,7 +85,7 @@ function points(d: string): Point[] {
   return [...d.matchAll(/(?:[ML]|0 [01] [01] )(-?[\d.]+) (-?[\d.]+)/g)].map(m => [Number(m[1]), Number(m[2])]);
 }
 
-describe('trove flow geometry', () => {
+describe('quader flow geometry', () => {
   const drawing = drawFlow();
   const actors: Actor[] = [...drawing.clients, ...drawing.artifacts];
 
@@ -254,15 +254,15 @@ describe('trove flow geometry', () => {
   });
 });
 
-describe('TroveFlowComponent', () => {
+describe('QuaderFlowComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TroveFlowComponent],
+      imports: [QuaderFlowComponent],
     }).compileComponents();
   });
 
   function render(): HTMLElement {
-    const fixture = TestBed.createComponent(TroveFlowComponent);
+    const fixture = TestBed.createComponent(QuaderFlowComponent);
     fixture.detectChanges();
     return fixture.nativeElement;
   }

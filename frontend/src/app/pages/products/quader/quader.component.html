@@ -1,11 +1,23 @@
 <!-- Hero Section: a stage with the package flow behind the content -->
 <section class="pd-hero">
-  <div class="frame pd-hero__frame trove-hero__frame">
+  <div class="frame pd-hero__frame quader-hero__frame">
     <!-- Decorative: public and own artifacts meet in one hub, a scan passes over them, clients
          take them from the endpoints -->
-    <app-trove-flow class="trove-hero__flow" />
+    <app-quader-flow class="quader-hero__flow" />
     <div class="pd-hero__content">
-      <h1 class="pd-hero__headline"><em>Trove</em></h1>
+      <div class="pd-hero__title">
+        <!-- The mark from the quader repository (web/public/brand/quader-mark.svg). Inline, not as an
+             img: the file switches colors on the OS setting, this follows the site's theme toggle -->
+        <svg class="pd-hero__logo quader-logo" viewBox="0 0 64 64" width="88" height="88" role="img" aria-label="Quader-Logo">
+          <rect class="quader-logo__stone" x="4" y="4" width="36" height="16" rx="1.5" />
+          <rect class="quader-logo__stone" x="44" y="4" width="16" height="16" rx="1.5" />
+          <rect class="quader-logo__stone" x="4" y="24" width="16" height="16" rx="1.5" />
+          <rect class="quader-logo__stone" x="4" y="44" width="36" height="16" rx="1.5" />
+          <rect class="quader-logo__stone" x="44" y="44" width="16" height="16" rx="1.5" />
+          <rect class="quader-logo__core" x="24" y="24" width="36" height="16" rx="1.5" />
+        </svg>
+        <h1 class="pd-hero__headline"><em>Quader</em></h1>
+      </div>
       <p class="pd-hero__sub">
         Ein selbst gehosteter, hochverfügbarer Paket-Server für Ihre eigenen Pakete und für
         öffentliche Registries — hinter einer URL pro Ökosystem. Anmeldung über Ihren
@@ -34,7 +46,7 @@
       </div>
       <div class="pd-hero__actions">
         <a
-          href="https://github.com/guided-traffic/trove"
+          href="https://github.com/guided-traffic/quader"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary"
@@ -50,7 +62,7 @@
   <div class="frame">
     <div class="frame-bar">
       <span class="label"><span class="frame-bar__num">01 /</span> <span class="frame-bar__title">Problem</span></span>
-      <span class="label">trove</span>
+      <span class="label">quader</span>
     </div>
     <div class="pd-problem__content">
       <h2 class="pd-problem__headline">Das Problem</h2>
@@ -86,7 +98,7 @@
   <div class="frame">
     <div class="frame-bar">
       <span class="label"><span class="frame-bar__num">02 /</span> <span class="frame-bar__title">Funktionen</span></span>
-      <span class="label">trove</span>
+      <span class="label">quader</span>
     </div>
     <h2 class="pd-features__headline">Was heute schon gebaut ist</h2>
     <div class="pd-features__grid">
@@ -169,7 +181,7 @@
         <app-icon class="pd-feature-card__icon" name="globe-lock" />
         <h3 class="pd-feature-card__title">Schutz für ausgehende Verbindungen</h3>
         <p class="pd-feature-card__desc">
-          Ausgehende Verbindungen zu Loopback-, Link-Local- und Metadaten-Adressen lehnt Trove
+          Ausgehende Verbindungen zu Loopback-, Link-Local- und Metadaten-Adressen lehnt Quader
           ab, geprüft nach der DNS-Auflösung.
         </p>
       </article>
@@ -193,7 +205,7 @@
   <div class="frame">
     <div class="frame-bar">
       <span class="label"><span class="frame-bar__num">03 /</span> <span class="frame-bar__title">Roadmap</span></span>
-      <span class="label">trove</span>
+      <span class="label">quader</span>
     </div>
     <h2 class="pd-features__headline">Was noch kommt</h2>
     <div class="pd-features__grid">
@@ -223,7 +235,7 @@
         <h3 class="pd-feature-card__title">CI ohne gespeicherte Secrets</h3>
         <p class="pd-feature-card__desc">
           Ein GitLab-CI-Job tauscht sein von GitLab ausgestelltes ID-Token gegen ein
-          kurzlebiges Trove-Token.
+          kurzlebiges Quader-Token.
         </p>
       </article>
 
@@ -245,7 +257,7 @@
   <div class="frame">
     <div class="frame-bar">
       <span class="label"><span class="frame-bar__num">04 /</span> <span class="frame-bar__title">Technik</span></span>
-      <span class="label">trove</span>
+      <span class="label">quader</span>
     </div>
     <h2 class="pd-stack__headline">Technischer Stack und Integrationen</h2>
     <p class="pd-stack__intro">
@@ -278,7 +290,7 @@
   <div class="frame">
     <div class="frame-bar">
       <span class="label"><span class="frame-bar__num">05 /</span> <span class="frame-bar__title">Stand</span></span>
-      <span class="label">trove</span>
+      <span class="label">quader</span>
     </div>
     <div class="pd-license__content">
       <h2 class="pd-license__headline">Lizenz &amp; Status</h2>
@@ -302,7 +314,7 @@
         und Sicherheitsarchitektur im Repository.
       </p>
       <a
-        href="https://github.com/guided-traffic/trove"
+        href="https://github.com/guided-traffic/quader"
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-primary"
@@ -316,18 +328,18 @@
   <div class="frame">
     <div class="frame-bar">
       <span class="label"><span class="frame-bar__num">06 /</span> <span class="frame-bar__title">Nächster Schritt</span></span>
-      <span class="label">trove</span>
+      <span class="label">quader</span>
     </div>
     <div class="pd-cta__content">
       <h2 class="pd-cta__headline">Sie betreiben einen Paket-Server oder brauchen einen?</h2>
       <p class="pd-cta__sub">
         Erzählen Sie uns, welche Formate und Registries Sie nutzen und wie Ihre Teams heute an
-        ihre Pakete kommen — wir sagen Ihnen ehrlich, ob Trove dafür passt.
+        ihre Pakete kommen — wir sagen Ihnen ehrlich, ob Quader dafür passt.
       </p>
       <div class="pd-cta__actions">
         <a routerLink="/contact" class="btn btn-primary"><app-icon name="message-square" />Gespräch vereinbaren</a>
         <a
-          href="https://github.com/guided-traffic/trove"
+          href="https://github.com/guided-traffic/quader"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-secondary"
